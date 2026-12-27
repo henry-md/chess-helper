@@ -67,14 +67,14 @@ async function deleteAllTablesAndStructure() {
   }
 }
 
-async function createNewUsers(numUsers: number): Promise<IUserDocument[]> {
+async function createNewUsers(numUsers: number, password: string): Promise<IUserDocument[]> {
   await connectDB();
 
   const userDocuments: IUserDocument[] = [];
   for (let user_i = 1; user_i <= numUsers; user_i++) {
     const email = `user${user_i}@gmail.com`;
     const username = `user${user_i}`;
-    const passwordHash = await hash(`1fe232a8433436d4206206cd4a843cbd710973ffa0c29ebd2eb1bc3c4fb10aa4c788caa02777f9fbb29873498ee0a89308c56cc02860c2e47c6d4f35adab11cf`, hashOptions);
+    const passwordHash = await hash(password, hashOptions);
 
     const user: IUser = {
       email,
@@ -117,11 +117,16 @@ async function seedExistingUsers(users: IUserDocument[]): Promise<void> {
 
 async function seed() {
   try {
+    const password = process.env.SEED_USER_PASSWORD;
+    if (!password) {
+      throw new Error("SEED_USER_PASSWORD is required to seed the database");
+    }
+
     await connectDB();
     await deleteAllTablesAndStructure();
 
     // Create 5 new users
-    const users = await createNewUsers(5);
+    const users = await createNewUsers(5, password);
     const firstUserId = users[0]._id;
 
     // Seed PGNs for the users
