@@ -38,4 +38,10 @@ userSchema.pre("deleteOne", async function () {
   await mongoose.model("Pgn").deleteMany({ userId });
 });
 
+userSchema.set("toJSON", {
+  transform(_doc, user) {
+    delete user.passwordHash;
+  },
+});
+
 export const User = mongoose.model<IUserDocument>("User", userSchema);

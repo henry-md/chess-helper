@@ -89,7 +89,7 @@ router.post("/sign-up", (async (req: Request<{}, {}, SignUpBody>, res: Response)
     const existingUser: IUserDocument | null = await User.findOne({ email });
     if (existingUser) {
       logger.warn(`[Sign Up] User already exists with email: ${email}`);
-      res.json({ message: "User already exists" });
+      return res.json({ message: "User already exists" });
     }
 
     // Create serialized user
@@ -192,11 +192,6 @@ router.post("/sign-in", (async (req: Request, res: Response) => {
     logger.debug(`[Sign In] User found w/ username: ${user.username}`);
 
     logger.debug("[Sign In] Starting password verification...");
-    logger.debug(
-      `[Sign In] Stored hash: ${user.passwordHash.substring(0, 10)}...`
-    );
-    logger.debug(`[Sign In] Provided password: ${password.substring(0, 1)}...`);
-
     const validPassword = await verify(
       user.passwordHash,
       password,
@@ -255,9 +250,10 @@ router.get("/validate-token", async (req: Request, res: Response) => {
       success: false,
       message: "No token provided",
     });
+    return;
   }
 
-  const decoded = verifyToken(token as string);
+  const decoded = verifyToken(token);
   if (!decoded) {
     logger.warn("[Validate Token] Invalid token");
     res.status(401).json({

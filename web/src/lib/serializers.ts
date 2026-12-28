@@ -5,7 +5,6 @@ export const serializeUser = (user: IUserDocument): StoredUser => {
     _id: user._id.toString(),
     username: user.username,
     email: user.email,
-    passwordHash: user.passwordHash,
     createdAt: user.createdAt.toISOString()
   };
 };

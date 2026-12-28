@@ -5,7 +5,6 @@ const defaultUser: StoredUser = {
   _id: "",
   username: "",
   email: "",
-  passwordHash: "",
   createdAt: "",
 };
 

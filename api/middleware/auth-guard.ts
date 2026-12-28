@@ -14,6 +14,6 @@ export const authGuard = (async (
     });
   }
 
-  logger.debug(`[AuthGuard]: User ${JSON.stringify(req.user)}`);
+  logger.debug(`[AuthGuard]: User ${req.user._id}`);
   return next();
 }) as RequestHandler;

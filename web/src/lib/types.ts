@@ -3,7 +3,6 @@
 export type IUser = {
   email: string;
   username: string;
-  passwordHash: string;
 }
 
 export type IUserDocument = IUser & {

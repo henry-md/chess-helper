@@ -33,7 +33,6 @@ export const auth = async (
     _id: user._id.toString(),
     username: user.username,
     email: user.email,
-    passwordHash: user.passwordHash,
     createdAt: user.createdAt.toISOString(),
   };
   req.user = serializedUser;

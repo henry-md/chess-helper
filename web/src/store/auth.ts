@@ -5,7 +5,6 @@ const defaultUser = {
   _id: "",
   username: "",
   email: "",
-  passwordHash: "",
 };
 
 export const $user = persistentMap("user:", defaultUser);

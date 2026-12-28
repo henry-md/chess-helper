@@ -190,7 +190,10 @@ pgnRouter.delete(
   (async (req, res) => {
     try {
       const { id } = req.params;
-      const pgn = await Pgn.findByIdAndDelete(id);
+      const pgn = await Pgn.findOneAndDelete({ _id: id, userId: req.user?._id });
+      if (!pgn) {
+        return res.status(404).json({ message: "PGN not found", success: false });
+      }
       res
         .status(200)
         .json({ message: "PGN deleted successfully", success: true, pgn });
