@@ -1,7 +1,6 @@
 import { persistentAtom } from "@nanostores/persistent";
-import { IPgnDocument, StoredPgn } from "@/lib/types";
+import { StoredPgn } from "@/lib/types";
 import logger from "@/utils/logger";
-import { serializePgn } from "@/lib/serializers";
 
 export const $pgn = persistentAtom<StoredPgn | null>("pgn", null, {
   encode: JSON.stringify,

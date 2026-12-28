@@ -13,7 +13,7 @@ interface BoardPreviewProps {
   isWhite: boolean;
 }
 
-const BoardPreview = ({ pgn, gameTitle, isWhite }: BoardPreviewProps) => {
+const BoardPreview = ({ pgn }: BoardPreviewProps) => {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const darkSquareStyle = {

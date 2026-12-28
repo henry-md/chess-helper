@@ -4,8 +4,7 @@ import { API_URL } from "@/env";
 import logger from "@/utils/logger";
 import { setIsAuthenticated } from "@/store/auth";
 import { getAuthHeader } from "@/utils/auth";
-import { IUser, IUserDocument, StoredUser } from "@/lib/types";
-import { serializeUser } from "@/lib/serializers";
+import { StoredUser } from "@/lib/types";
 
 function useAuth() {
   const user = useStore($user);
